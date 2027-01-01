@@ -19,6 +19,8 @@ let tab = "today";
 let layout = "grid";
 let sheetDay = null;
 let addingTag = false;
+/** Today shows a "Saved" card unless this is true. */
+let editingToday = false;
 
 function load() {
   if (demo !== null) { journal = demoJournal(phase.elapsed); return; }
@@ -62,6 +64,9 @@ const open = (day) => canSave && day <= phase.elapsed;
 let toastTimer;
 function toast(text) {
   $("toast").textContent = text;
+  // As a popover it also shows above an open day.
+  $("toast").hidePopover?.();
+  $("toast").showPopover?.();
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { $("toast").textContent = ""; }, 6000);
 }
@@ -116,7 +121,15 @@ function editor(day) {
     ? `<form data-form="tag" data-day="${day}"><input type="text" name="tag" aria-label="New tag" placeholder="New tag" maxlength="30" autocomplete="off"><button class="button">Add</button></form>` : "";
   return head
     + card("What shaped it?", `<div class="chips">${chips}${addingTag ? "" : button("addTag", "", "+ New tag", 'class="chip add"')}</div>${add}`)
-    + card("Note", `<textarea data-note="${day}" aria-label="Note" placeholder="What happened?">${esc(entry.note)}</textarea>`);
+    + card("Note", `<textarea data-note="${day}" aria-label="Note" placeholder="What happened?">${esc(entry.note)}</textarea>`)
+    + button("save", day, "Save day", 'class="button wide"');
+}
+
+function savedCard(day) {
+  const { rating, tags, note: text } = entryOf(day);
+  return card("", `<div class="row"><p class="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Day saved</p>${button("edit", day, "Edit", 'class="link" aria-label="Day saved. Edit"')}</div>
+    <div class="day"><span class="badge r${rating}">${rating}</span><span class="word">${WORDS[rating - 1]}</span></div>
+    ${tags.length ? `<p class="muted wrap">${tags.map(esc).join(", ")}</p>` : ""}${text ? `<p class="wrap">${esc(text)}</p>` : ""}`);
 }
 
 function installHint() {
@@ -136,7 +149,7 @@ function todayView() {
     const streak = computeStats(journal.entries, elapsed).currentStreak;
     body = `<h1>${name(today, "long")}</h1>
       <div class="muted small"><div class="row" style="margin-bottom:8px"><span>Day ${today} of 365</span>${streak ? `<span>${streak}-day streak</span>` : ""}</div>
-      <div class="progress"><i style="width:${today / DAYS * 100}%"></i></div></div>${installHint()}${editor(today)}`;
+      <div class="progress"><i style="width:${today / DAYS * 100}%"></i></div></div>${installHint()}${entryOf(today) && !editingToday ? savedCard(today) : editor(today)}`;
   } else {
     const count = Object.keys(journal.entries).length;
     body = `<h1>That was 2027</h1>${card("", `<p>You rated ${count} of 365 days.</p>${button("tab", "stats", "See your year in stats", 'class="button"')}`)}`;
@@ -294,7 +307,7 @@ function render() {
     button("tab", id, `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}`, id === tab ? 'aria-current="page"' : "")).join("");
   if (sheetDay) {
     $("sheet").innerHTML = `<div class="sheet"><div class="row">${entryOf(sheetDay) ? button("clear", sheetDay, "Clear", 'class="link danger"') : "<span></span>"}
-      <h2>${name(sheetDay)}</h2>${button("close", "", "Done", 'class="link"')}</div>${editor(sheetDay)}</div>`;
+      <h2>${name(sheetDay)}</h2>${entryOf(sheetDay) ? button("save", sheetDay, "Save", 'class="link"') : button("close", "", "Close", 'class="link"')}</div>${editor(sheetDay)}</div>`;
   }
   const chips = document.querySelector(".scroll");
   if (chips && scroll) chips.scrollLeft = scroll;
@@ -339,11 +352,29 @@ const actions = {
   rate(arg) {
     const [day, rating] = split(arg);
     if (!open(day)) return;
+    if (day === phase.today) editingToday = true;
     if (change((j) => { j.entries[iso(day)] = { note: "", tags: [], ...j.entries[iso(day)], rating: Number(rating) }; })) {
       navigator.storage?.persist?.(); // ask the browser not to clear this data
     }
     render();
   },
+  /** Edits are stored as they're made. This stores the note once more, then closes the day. */
+  save(arg) {
+    const day = Number(arg);
+    const text = document.querySelector(`[data-note="${day}"]`).value;
+    if (!change((j) => { j.entries[iso(day)].note = text; })) return; // change() has shown why
+    if (day === phase.today) editingToday = false;
+    addingTag = false;
+    if (sheetDay) {
+      $("sheet").close();
+      toast(`${name(day)} saved`);
+    } else {
+      render();
+      scrollTo(0, 0);
+      document.querySelector("[data-act=edit]").focus({ preventScroll: true });
+    }
+  },
+  edit() { editingToday = true; render(); document.querySelector(".ratings [aria-pressed=true]").focus({ preventScroll: true }); },
   tag(arg) {
     const [day, tag] = split(arg);
     change((j) => {
@@ -431,6 +462,7 @@ function refresh() {
   const next = phaseAt(now());
   if (next.elapsed === phase.elapsed && next.daysUntil === phase.daysUntil) return;
   phase = next;
+  editingToday = false;
   render();
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
