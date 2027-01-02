@@ -181,7 +181,7 @@ function yearView() {
       for (let m = 1; m <= 12; m++) { const day = dayFrom(m, d); cells += day ? cell(day, "") : "<span></span>"; }
     }
     const legend = WORDS.map((_, i) => `<span class="r${i + 1}">${i + 1}</span>`).join("");
-    body = card("", `<div class="year">${cells}</div><div class="legend" role="img" aria-label="Colours run from 1, red, to 10, blue">${legend}</div>`);
+    body = card("", `<div class="year">${cells}</div><div class="legend" role="img" aria-label="Colours run from 1, red, to 10, green">${legend}</div>`);
   } else {
     const { byMonth } = computeStats(journal.entries, phase.elapsed);
     body = byMonth.map(({ average }, i) => {
