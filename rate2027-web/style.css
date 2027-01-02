@@ -2,14 +2,13 @@
   color-scheme: light dark;
   --bg: #f2f2f7; --card: #fff; --text: #111; --muted: #63636a; --line: #d9d9de; --fill: #ececf0; --faint: #f3f3f6; --dash: #a5a5ad;
   --accent: #00823c; --on-accent: #fff; --danger: #c4302f;
-  /* Ratings: red through yellow to green, with the strongest colours at 1 and 10. --i is the text colour on top. */
+  /* Ratings: red through yellow to green, with the strongest colours at 1 and 10. Same in dark mode. --i is the text colour on top. */
   --r1: #DB0020; --i1: #fff; --r2: #F2493C; --i2: #000; --r3: #F87445; --i3: #000; --r4: #FC9C4A; --i4: #000; --r5: #FDC955; --i5: #000; --r6: #E0DC50; --i6: #000; --r7: #BADB62; --i7: #000; --r8: #94D065; --i8: #000; --r9: #68C066; --i9: #000; --r10: #00AD3A; --i10: #000;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #000; --card: #1c1c1e; --text: #f4f4f6; --muted: #a0a0a8; --line: #38383c; --fill: #2e2e32; --faint: #242427; --dash: #68686f;
-    --accent: #2edb6e; --on-accent: #000; --danger: #ff7b78;
-    --r1: #FF1430; --i1: #000; --r2: #EE4C40; --i2: #000; --r3: #EE7242; --i3: #000; --r4: #F09745; --i4: #000; --r5: #F0BF4C; --i5: #000; --r6: #DDD54C; --i6: #000; --r7: #AFCD48; --i7: #000; --r8: #7DC24A; --i8: #000; --r9: #46B850; --i9: #000; --r10: #00EE5A; --i10: #000;
+    --accent: #34c759; --on-accent: #000; --danger: #ff7b78;
   }
 }
 .r1 { background: var(--r1); color: var(--i1); }
