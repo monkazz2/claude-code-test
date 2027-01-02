@@ -1,15 +1,15 @@
 :root {
   color-scheme: light dark;
   --bg: #f2f2f7; --card: #fff; --text: #111; --muted: #63636a; --line: #d9d9de; --fill: #ececf0; --faint: #f3f3f6; --dash: #a5a5ad;
-  --accent: #15803d; --on-accent: #fff; --danger: #c4302f;
-  /* Ratings: red to green. Lightness changes too, which helps with colour blindness. --i is the text colour on top. */
-  --r1: #A82A2C; --i1: #fff; --r2: #D64545; --i2: #000; --r3: #EA7B79; --i3: #000; --r4: #F2ABA7; --i4: #000; --r5: #E8D3D0; --i5: #000; --r6: #D3E4D5; --i6: #000; --r7: #A3D9AE; --i7: #000; --r8: #52B46B; --i8: #000; --r9: #1F8A43; --i9: #000; --r10: #0B5A2A; --i10: #fff;
+  --accent: #00823c; --on-accent: #fff; --danger: #c4302f;
+  /* Ratings: red through yellow to green. --i is the text colour on top. */
+  --r1: #D3122A; --i1: #fff; --r2: #F0323C; --i2: #000; --r3: #FF6338; --i3: #000; --r4: #FF9330; --i4: #000; --r5: #FFC22E; --i5: #000; --r6: #E9DF2B; --i6: #000; --r7: #A5DC3A; --i7: #000; --r8: #4CCB4F; --i8: #000; --r9: #12A84A; --i9: #000; --r10: #00783A; --i10: #fff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #000; --card: #1c1c1e; --text: #f4f4f6; --muted: #a0a0a8; --line: #38383c; --fill: #2e2e32; --faint: #242427; --dash: #68686f;
-    --accent: #37b865; --on-accent: #000; --danger: #ff7b78;
-    --r1: #FF8C88; --i1: #000; --r2: #EB6263; --i2: #000; --r3: #C04A4C; --i3: #fff; --r4: #8F3C3E; --i4: #fff; --r5: #5C4242; --i5: #fff; --r6: #3D4F42; --i6: #fff; --r7: #1F6638; --i7: #fff; --r8: #238A48; --i8: #000; --r9: #37B865; --i9: #000; --r10: #93E2AC; --i10: #000;
+    --accent: #2edb6e; --on-accent: #000; --danger: #ff7b78;
+    --r1: #E01A33; --i1: #fff; --r2: #FA4048; --i2: #000; --r3: #FF6A3D; --i3: #000; --r4: #FF9A38; --i4: #000; --r5: #FFC83A; --i5: #000; --r6: #EDE438; --i6: #000; --r7: #ADE540; --i7: #000; --r8: #52D556; --i8: #000; --r9: #18B853; --i9: #000; --r10: #0A8F47; --i10: #000;
   }
 }
 .r1 { background: var(--r1); color: var(--i1); }
